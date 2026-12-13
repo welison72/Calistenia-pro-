@@ -25,7 +25,9 @@ jobs:
           java-version: '17'
 
       - name: Preparar Android SDK
-        uses: android-actions/setup-android@v4
+  uses: android-actions/setup-android@v4
+  with:
+    packages: 'platform-tools'
 
       - name: Instalar ferramentas
         run:   sdkmanager "platforms;android-35" "build-tools;35.0.0"
