@@ -13,20 +13,19 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Baixar projeto
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Preparar Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
-            - name: Preparar Android SDK
+      - name: Preparar Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
 
       - name: Instalar ferramentas
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -48,4 +47,5 @@ jobs:
           name: Calistenia-Pro-APK
           path: CalisteniaProAndroid/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
           
