@@ -28,7 +28,8 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Instalar ferramentas
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run:   sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
 
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
